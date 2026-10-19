@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-chalk-600 ring-offset-2 ring-offset-paper;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Rendered Markdown from the AI (chat answers, demo notes) */
+.markdown {
+  @apply text-sm leading-relaxed;
+}
+.markdown > * + * {
+  @apply mt-3;
+}
+.markdown h1 {
+  @apply font-display text-3xl font-semibold;
+}
+.markdown h2 {
+  @apply mt-6 font-display text-2xl font-semibold;
+}
+.markdown h3 {
+  @apply mt-4 font-display text-xl font-semibold;
+}
+.markdown ul {
+  @apply list-disc space-y-1 pl-5;
+}
+.markdown ol {
+  @apply list-decimal space-y-1 pl-5;
+}
+.markdown code {
+  @apply rounded bg-chalk-50 px-1.5 py-0.5 font-mono text-[13px];
+}
+.markdown pre {
+  @apply overflow-x-auto rounded-lg bg-chalk-50 p-3;
+}
+.markdown pre code {
+  @apply bg-transparent p-0;
+}
+.markdown table {
+  @apply block max-w-full overflow-x-auto border-collapse text-left;
+}
+.markdown th,
+.markdown td {
+  @apply border border-line px-2.5 py-1.5;
+}
+.markdown a {
+  @apply text-chalk-700 underline;
+}
+
+/* Flashcard flip */
+.flip-card {
+  perspective: 1000px;
+}
+.flip-inner {
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Printing notes: show only the notes article */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
