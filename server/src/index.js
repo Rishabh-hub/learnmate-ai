@@ -17,13 +17,10 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(
   cors({
-    origin(origin, callback) {
-      // Requests without an Origin header (curl, health checks) are allowed.
-      if (!origin || config.clientOrigins.includes(origin)) return callback(null, true);
-      return callback(new AppError(403, 'CORS_BLOCKED', 'This website is not allowed to use the LearnMate server.'));
-    },
-    methods: ['GET', 'POST'],
+    origin: ['https://learnmate-ai-ten.vercel.app'],
+    methods: ['GET', 'POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
   }),
 );
 app.use(express.json({ limit: '1mb' }));
